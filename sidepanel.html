@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translator Sidebar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌐 แปลภาษา</h1>
+    </header>
+
+    <div class="language-selector">
+      <div class="lang-group">
+        <label for="sourceLang">จาก:</label>
+        <select id="sourceLang">
+          <option value="auto">ตรวจจับอัตโนมัติ</option>
+          <option value="en">English</option>
+          <option value="th" selected>ไทย</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ru">Русский</option>
+          <option value="ar">العربية</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+      </div>
+
+      <button id="swapLang" class="swap-btn" title="สลับภาษา">⇄</button>
+
+      <div class="lang-group">
+        <label for="targetLang">เป็น:</label>
+        <select id="targetLang">
+          <option value="en" selected>English</option>
+          <option value="th">ไทย</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ru">Русский</option>
+          <option value="ar">العربية</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <div class="section-header">
+        <span>ข้อความต้นทาง</span>
+        <button id="clearText" class="btn-text" title="ล้าง">🗑️</button>
+      </div>
+      <textarea
+        id="sourceText"
+        placeholder="พิมพ์ข้อความที่ต้องการแปล..."
+        rows="8"
+      ></textarea>
+      <div class="char-count">
+        <span id="charCount">0 ตัวอักษร</span>
+      </div>
+    </div>
+
+    <div class="translate-btn-wrapper">
+      <button id="translateText" class="btn-translate">
+        <span class="btn-icon">🔄</span>
+        <span>แปลภาษา</span>
+      </button>
+    </div>
+
+    <div class="output-section">
+      <div class="section-header">
+        <span>ผลการแปล</span>
+        <button id="copyResult" class="btn-text" title="คัดลอก">📋</button>
+      </div>
+      <div id="translatedText" class="result-box">ผลการแปลจะแสดงที่นี่...</div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>กำลังแปล...</p>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

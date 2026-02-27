@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Translator Sidebar",
+  "version": "1.0.0",
+  "description": "แปลภาษาได้อย่างรวดเร็วผ่าน Sidebar รองรับหลายภาษา",
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Translator Sidebar"
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .instructions {
+      background: #f0f9ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 Translator Icon Generator</h1>
+
+  <div class="instructions">
+    <h3>วิธีใช้:</h3>
+    <ol>
+      <li>คลิกปุ่มสร้างไอคอนด้านล่าง</li>
+      <li>คลิกขวาที่ไอคอนแต่ละขนาด</li>
+      <li>เลือก "Save image as..."</li>
+      <li>บันทึกในโฟลเดอร์ braveExtension ด้วยชื่อ:
+        <ul>
+          <li>icon16.png</li>
+          <li>icon48.png</li>
+          <li>icon128.png</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <button onclick="generateIcons()">สร้างไอคอน</button>
+
+  <div id="icons"></div>
+
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const iconsDiv = document.getElementById('icons');
+      iconsDiv.innerHTML = '';
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#3b82f6');
+        gradient.addColorStop(1, '#1d4ed8');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+
+        // Globe icon
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = size / 16;
+
+        const centerX = size / 2;
+        const centerY = size / 2;
+        const radius = size * 0.35;
+
+        // Outer circle
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Vertical line
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY - radius);
+        ctx.lineTo(centerX, centerY + radius);
+        ctx.stroke();
+
+        // Horizontal line
+        ctx.beginPath();
+        ctx.moveTo(centerX - radius, centerY);
+        ctx.lineTo(centerX + radius, centerY);
+        ctx.stroke();
+
+        // Horizontal ellipse
+        ctx.beginPath();
+        ctx.ellipse(centerX, centerY, radius, radius * 0.4, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Add letter "T"
+        ctx.fillStyle = 'white';
+        ctx.font = `bold ${size * 0.4}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('T', centerX, centerY);
+
+        const wrapper = document.createElement('div');
+        wrapper.style.display = 'inline-block';
+        wrapper.style.margin = '10px';
+
+        const label = document.createElement('p');
+        label.textContent = `${size}x${size}`;
+        label.style.margin = '5px';
+
+        wrapper.appendChild(canvas);
+        wrapper.appendChild(label);
+        iconsDiv.appendChild(wrapper);
+      });
+
+      const saveInstructions = document.createElement('p');
+      saveInstructions.innerHTML = '<strong>คลิกขวาที่ไอคอนแต่ละขนาดและเลือก "Save image as..."</strong>';
+      saveInstructions.style.color = '#059669';
+      saveInstructions.style.marginTop = '20px';
+      iconsDiv.insertBefore(saveInstructions, iconsDiv.firstChild);
+    }
+
+    // Auto-generate on load
+    window.onload = generateIcons;
+  </script>
+</body>
+</html>
